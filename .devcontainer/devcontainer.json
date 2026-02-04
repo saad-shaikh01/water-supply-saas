@@ -1,0 +1,39 @@
+{
+  "name": "Water Supply SaaS (Monorepo)",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-18-bullseye",
+  "features": {
+    // Ye sabse important line hai. Ye Codespaces ke andar Docker chalane ki ijazat deta hai
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "enableNonRootDocker": "true",
+      "moby": "true"
+    },
+    // Pnpm ko automatically install aur configure karega
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "latest",
+      "pnpm": "latest"
+    },
+    // Common utilities (curl, git, etc.)
+    "ghcr.io/devcontainers/features/common-utils:2": {}
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": "explicit"
+        }
+      },
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "prisma.prisma",
+        "ms-azuretools.vscode-docker",
+        "humao.rest-client",
+        "bradlc.vscode-tailwindcss"
+      ]
+    }
+  },
+  // Container start hote hi ye commands chalengi
+  "postCreateCommand": "pnpm install && echo '✅ Environment Ready!'"
+}
